@@ -250,4 +250,63 @@ fi
 # kubectl
 command -v kubectl > /dev/null 2>&1 && source <(kubectl completion bash) && echo 'kubectl: source <(kubectl completion bash)'
 
+switchkubeconfig() {
+    local dir="$HOME/.kube/configs"
+    local files=()
+    local names=()
+    local selected
+    local i
+
+    echo "Current KUBECONFIG: ${KUBECONFIG:-<default: $HOME/.kube/config>}"
+    echo
+
+    if [[ ! -d "$dir" ]]; then
+        echo "Kubeconfig directory not found: $dir"
+        return 1
+    fi
+
+    mapfile -t files < <(
+        find "$dir" -maxdepth 1 -type f -print | sort
+    )
+
+    if ((${#files[@]} == 0)); then
+        echo "No kubeconfig files found in: $dir"
+        return 1
+    fi
+
+    for i in "${!files[@]}"; do
+        names+=("$(basename "${files[$i]}")")
+    done
+
+    echo "Select KUBECONFIG:"
+
+    select selected in \
+        "${names[@]}" \
+        "Default (~/.kube/config)" \
+        "Cancel"
+    do
+        case "$selected" in
+            "Default (~/.kube/config)")
+                unset KUBECONFIG
+                echo
+                echo "unset KUBECONFIG"
+                return 0
+                ;;
+            "Cancel")
+                return 0
+                ;;
+            "")
+                echo "Invalid selection"
+                ;;
+            *)
+                export KUBECONFIG="${files[$((REPLY - 1))]}"
+                echo
+                echo "export KUBECONFIG=\"$KUBECONFIG\""
+                return 0
+                ;;
+        esac
+    done
+}
+
+
 alias clearbuffer='clear && printf "\e[3J"'
