@@ -96,19 +96,6 @@ export IGNOREEOF=3
 # ignore *.meta for tab completion
 export FIGNORE=${FIGNORE}:.meta
 
-# bash-completion
-if type brew &>/dev/null; then
-  HOMEBREW_PREFIX="$(brew --prefix)"
-  if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]; then
-    source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
-  else
-    for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*
-    do
-      [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
-    done
-  fi
-fi
-
 # PS1 with git
 if this_os_is mac; then
     ## MacPorts
@@ -310,3 +297,18 @@ switchkubeconfig() {
 
 
 alias clearbuffer='clear && printf "\e[3J"'
+
+# bash-completion
+if type brew &>/dev/null; then
+  echo "bash-completion with brew:"
+  HOMEBREW_PREFIX="$(brew --prefix)"
+  if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]; then
+    echo 'source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"'
+    source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
+  else
+    for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*
+    do
+      [[ -r "${COMPLETION}" ]] && source "${COMPLETION}" && echo "source \"${COMPLETION}\""
+    done
+  fi
+fi
