@@ -161,6 +161,7 @@ PROMPT_COMMAND=_prompt_command
 export HISTSIZE=10000
 export HISTFILESIZE=10000
 export HISTIGNORE=ls:pwd
+export HISTCONTROL=ignoredups
 shopt -s histappend
 PROMPT_COMMAND="$PROMPT_COMMAND; history -a"
 
