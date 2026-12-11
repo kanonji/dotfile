@@ -187,7 +187,7 @@ fi
 if [ -d $HOME/.yarn/bin ]; then export PATH="$HOME/.yarn/bin:$PATH"; fi
 
 # Vite+
-[ -r "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+[ -r "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env" && export VP_ENV_FORBIDDEN=1 # unset VP_ENV_FORBIDDEN only in frontend proj using direnv to avoid installing where package.json not exists.
 
 # direnv
 if type direnv > /dev/null 2>&1 ; then
