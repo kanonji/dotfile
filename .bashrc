@@ -186,6 +186,9 @@ fi
 ## yarn
 if [ -d $HOME/.yarn/bin ]; then export PATH="$HOME/.yarn/bin:$PATH"; fi
 
+# Vite+
+[ -r "$HOME/.config/vite-plus/env" ] && . "$HOME/.config/vite-plus/env"
+
 # direnv
 if type direnv > /dev/null 2>&1 ; then
     eval "$(direnv hook $0)"
