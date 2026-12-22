@@ -54,7 +54,8 @@ if this_is_wsl; then
   umask 022
 fi
 
-export PATH=$HOME/local/bin:$HOME/local/sbin:/usr/local/bin:/usr/local/sbin:$PATH
+export PATH="${HOME}/local/bin:${HOME}/local/sbin:/usr/local/bin:/usr/local/sbin:${PATH}"
+export PATH="${HOME}/.local/bin:${PATH}" # expect `XDG_BIN_HOME="{$HOME}/.local/bin"` or `XDG_DATA_HOME="${HOME}/.local/share"`
 alias grep='grep --color=auto'
 alias egrep='egrep --color=auto'
 alias fgrep='fgrep --color=auto'
